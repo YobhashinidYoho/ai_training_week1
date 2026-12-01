@@ -1,0 +1,20 @@
+#List Comprehension vs For Loop
+
+##Aim Compare the speed of a for loop and a list comprehension using %timeit
+
+numbers = list(range(1000))
+
+#for loop
+def square_with_loop():
+    result = []
+    for n in numbers:
+        result.append(n * n)
+    return result
+
+#list comprehension
+def square_with_comprehension():
+    return [n * n for n in numbers]
+
+%timeit square_with_loop()
+
+%timeit square_with_comprehension()
